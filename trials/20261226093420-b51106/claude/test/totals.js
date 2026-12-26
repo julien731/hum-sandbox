@@ -16,4 +16,5 @@ test("totals no notes as zero", () => {
 
 test("names the unit it doesn't know", () => {
   assert.throws(() => total([{ amount: 1, unit: "cup" }]), /Unknown unit: cup/);
+  assert.throws(() => total([{ amount: 1, unit: "toString" }]), /Unknown unit: toString/);
 });
