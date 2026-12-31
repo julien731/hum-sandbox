@@ -26,3 +26,9 @@ test("refuses a note in a unit it doesn't know, and names the unit", () => {
     /Unknown unit: cup/,
   );
 });
+
+test("refuses a unit named like a property every object inherits", () => {
+  for (const unit of ["constructor", "toString", "__proto__"]) {
+    assert.throws(() => total([{ amount: 1, unit }]), new RegExp(`Unknown unit: ${unit}`));
+  }
+});

@@ -13,3 +13,7 @@ test("turns kilograms into grams", () => {
 test("refuses a unit it doesn't know", () => {
   assert.throws(() => toGrams(1, "cup"), /Unknown unit: cup/);
 });
+
+test("refuses a unit named like a property every object inherits", () => {
+  assert.throws(() => toGrams(1, "constructor"), /Unknown unit: constructor/);
+});
