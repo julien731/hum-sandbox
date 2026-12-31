@@ -20,4 +20,5 @@ test("refuses a note in an unknown unit, and names the unit", () => {
     { amount: 1, unit: "cup" },
   ];
   assert.throws(() => total(notes), /cup/);
+  assert.throws(() => total([{ amount: 1, unit: "toString" }]), /toString/);
 });
