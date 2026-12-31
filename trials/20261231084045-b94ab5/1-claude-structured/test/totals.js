@@ -21,3 +21,9 @@ test("refuses a note in a unit it doesn't know, naming the unit", () => {
   ];
   assert.throws(() => total(notes), /Unknown unit: cup/);
 });
+
+test("refuses a note whose unit is the name of a built-in object property", () => {
+  for (const unit of ["constructor", "toString", "__proto__"]) {
+    assert.throws(() => total([{ amount: 1, unit }]), { message: `Unknown unit: ${unit}` });
+  }
+});
